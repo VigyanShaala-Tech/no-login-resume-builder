@@ -9,7 +9,7 @@ const VIEWPORTS = [
 ] as const;
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/?sample=1");
+  await page.goto("/classic?sample=1");
 });
 
 for (const viewport of VIEWPORTS) {

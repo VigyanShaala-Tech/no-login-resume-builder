@@ -99,7 +99,7 @@ async function pdfDetails(buffer: Buffer) {
 }
 
 test("preview HTML hides a score until a type is chosen", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/classic");
   await page.getByRole("button", { name: "Education", exact: true }).click();
   await page.getByRole("button", { name: "Add Education" }).click();
   await page.getByPlaceholder("8.5").fill("8.6");
@@ -110,7 +110,7 @@ test("preview HTML hides a score until a type is chosen", async ({ page }) => {
 
 test("downloaded Sidebar PDF has expiry, a publication link, bullets, and both score labels", async ({ page }) => {
   test.setTimeout(180_000);
-  await page.goto("/?sample=1&template=sidebar");
+  await page.goto("/classic?sample=1&template=sidebar");
   await page.getByRole("button", { name: "Education", exact: true }).click();
   await page.getByPlaceholder("8.5").fill("8.6");
   await page.getByRole("button", { name: "Add Education" }).click();
@@ -157,7 +157,7 @@ test("downloaded Sidebar PDF has expiry, a publication link, bullets, and both s
 
 test("Sidebar PDF keeps every section heading with its first entry", async ({ page }) => {
   test.setTimeout(180_000);
-  await page.goto("/?sample=1&template=sidebar");
+  await page.goto("/classic?sample=1&template=sidebar");
   const pdf = await downloadPreviewPdf(page);
   const details = await pdfDetails(pdf);
   const pairs = [

@@ -9,7 +9,7 @@ const PHONES = [
 ] as const;
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/?sample=1");
+  await page.goto("/classic?sample=1");
 });
 
 for (const phone of PHONES) {
@@ -54,7 +54,7 @@ for (const phone of PHONES) {
 for (const phone of PHONES) {
   test(`every checklist question is reachable at ${phone.width}px`, async ({ page }) => {
     await page.setViewportSize(phone);
-    await page.goto("/");
+    await page.goto("/classic");
     await fillPersonalAndSkills(page);
     await openDownloadChecklist(page);
     const dialog = page.getByRole("dialog");
@@ -104,7 +104,7 @@ for (const phone of PHONES) {
 test("phone download keeps a tappable save link", async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto("/");
+  await page.goto("/classic");
   await fillPersonalAndSkills(page);
   await openDownloadChecklist(page);
   await completeChecklist(page);

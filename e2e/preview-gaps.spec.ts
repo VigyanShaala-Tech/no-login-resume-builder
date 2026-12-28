@@ -8,7 +8,7 @@ const TEMPLATES = [
 
 test("Classic, Shaded, and Sidebar show certification expiry and a real publication link", async ({ page }) => {
   for (const template of TEMPLATES) {
-    await page.goto(`/?sample=1&template=${template.id}`);
+    await page.goto(`/classic?sample=1&template=${template.id}`);
     const preview = page.locator("#resume-preview");
     await expect(preview.getByText(/Expires:/)).toBeVisible();
     const link = preview.locator('a[href="https://jordanhale.dev/layout-systems"]');
@@ -18,7 +18,7 @@ test("Classic, Shaded, and Sidebar show certification expiry and a real publicat
 });
 
 test("Sidebar experience lists use a real bullet", async ({ page }) => {
-  await page.goto("/?sample=1&template=sidebar");
+  await page.goto("/classic?sample=1&template=sidebar");
   const item = page.locator("#resume-preview .sidebar-prose li").first();
   await expect(item).toBeVisible();
   const marker = await item.evaluate((el) => {
@@ -32,7 +32,7 @@ test("Sidebar experience lists use a real bullet", async ({ page }) => {
 });
 
 test("a score with no type is not shown as GPA", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/classic");
   await page.getByRole("button", { name: "Education", exact: true }).click();
   await page.getByRole("button", { name: "Add Education" }).click();
   await page.getByPlaceholder("8.5").fill("8.6");
@@ -42,7 +42,7 @@ test("a score with no type is not shown as GPA", async ({ page }) => {
 });
 
 test("Sidebar print bar is a navy strip and the rail text stays in flow", async ({ page }) => {
-  await page.goto("/?sample=1&template=sidebar");
+  await page.goto("/classic?sample=1&template=sidebar");
   await page.emulateMedia({ media: "print" });
   const layout = await page.locator("#resume-preview").evaluate(() => {
     const bar = document.querySelector(".sidebar-print-bar");
